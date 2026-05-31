@@ -124,6 +124,7 @@ interface ValidationResult {
 ### Provider Implementations
 
 #### OpenAI Provider
+
 ```typescript
 class OpenAIProvider implements LLMProvider {
   name = 'openai';
@@ -135,6 +136,7 @@ class OpenAIProvider implements LLMProvider {
 ```
 
 #### Google Gemini Provider
+
 ```typescript
 class GeminiProvider implements LLMProvider {
   name = 'gemini';
@@ -147,6 +149,7 @@ class GeminiProvider implements LLMProvider {
 ```
 
 #### Anthropic Claude Provider
+
 ```typescript
 class ClaudeProvider implements LLMProvider {
   name = 'claude';
@@ -159,6 +162,7 @@ class ClaudeProvider implements LLMProvider {
 ```
 
 #### Local LLM Provider
+
 ```typescript
 class LocalLLMProvider implements LLMProvider {
   name = 'local';
@@ -254,24 +258,28 @@ class SecureCredentialManager {
 ## Implementation Plan
 
 ### Phase 1: Core Infrastructure
+
 1. Create provider abstraction interfaces
 2. Implement configuration management system
 3. Add VS Code settings schema to package.json
 4. Create secure credential manager
 
 ### Phase 2: Provider Implementation
+
 1. Implement OpenAI provider (refactor existing code)
 2. Add Google Gemini provider
 3. Add Anthropic Claude provider
 4. Add local LLM provider support
 
 ### Phase 3: User Experience
+
 1. Add configuration validation and error reporting
 2. Implement fallback mechanisms
 3. Add provider status indicators
 4. Create configuration UI commands
 
 ### Phase 4: Advanced Features
+
 1. Provider performance monitoring
 2. Usage analytics and token counting
 3. Custom prompt templates per provider
@@ -324,6 +332,7 @@ class SecureCredentialManager {
 ## Workspace-Specific Configuration Examples
 
 ### Global Settings (User Settings)
+
 ```json
 {
   "codeToClipboard.llm.provider": "openai",
@@ -332,6 +341,7 @@ class SecureCredentialManager {
 ```
 
 ### Workspace Settings (.vscode/settings.json)
+
 ```json
 {
   "codeToClipboard.llm.provider": "local",
@@ -343,6 +353,7 @@ class SecureCredentialManager {
 ## Migration Strategy
 
 ### Version 0.5.1 → 0.5.2
+
 1. **Backward Compatibility**: Existing OPENAI_API_KEY environment variable continues to work
 2. **Automatic Migration**: Detect existing configuration and create appropriate settings
 3. **Deprecation Warnings**: Inform users about new configuration options
@@ -351,6 +362,7 @@ class SecureCredentialManager {
 ## Error Handling and User Feedback
 
 ### Configuration Validation
+
 ```typescript
 async function validateConfiguration(): Promise<void> {
   const manager = new LLMConfigurationManager();
@@ -369,6 +381,7 @@ async function validateConfiguration(): Promise<void> {
 ```
 
 ### Provider Status Indicators
+
 - Status bar indicator showing active provider
 - Error notifications with actionable suggestions
 - Configuration health checks on extension activation

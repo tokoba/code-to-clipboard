@@ -7,12 +7,14 @@
 The extension now supports multiple LLM providers with flexible configuration options:
 
 **Supported Providers:**
+
 - **OpenAI**: GPT-4o and other OpenAI models
 - **Google Gemini**: Gemini Pro and other Google AI models
 - **Anthropic Claude**: Claude 3 Sonnet and other Claude models
 - **Local LLM**: Any OpenAI API-compatible local endpoint (Ollama, LM Studio, etc.)
 
 **Key Improvements:**
+
 - 🎯 **User-Configurable Provider Selection**: Choose your preferred LLM provider via VS Code settings
 - 🔄 **Automatic Fallback System**: Graceful fallback to backup providers when primary provider fails
 - 🏢 **Workspace-Specific Settings**: Different LLM configurations for different projects
@@ -22,6 +24,7 @@ The extension now supports multiple LLM providers with flexible configuration op
 ## Configuration Examples
 
 ### Global Settings (User Settings)
+
 ```json
 {
   "codeToClipboard.llm.provider": "claude",
@@ -31,6 +34,7 @@ The extension now supports multiple LLM providers with flexible configuration op
 ```
 
 ### Workspace Settings (.vscode/settings.json)
+
 ```json
 {
   "codeToClipboard.llm.provider": "local",
@@ -40,6 +44,7 @@ The extension now supports multiple LLM providers with flexible configuration op
 ```
 
 ### Environment Variables
+
 - `OPENAI_API_KEY` - OpenAI API key
 - `GOOGLE_API_KEY` - Google Gemini API key  
 - `ANTHROPIC_API_KEY` - Anthropic Claude API key
@@ -49,13 +54,16 @@ The extension now supports multiple LLM providers with flexible configuration op
 ### 🏗️ New Architecture Components
 
 **Type Definitions:**
+
 - `src/features/types/llmConfig.ts` - Configuration interfaces and defaults
 
 **Configuration Management:**
+
 - `src/features/llm/LLMConfigurationManager.ts` - Central configuration handling
 - `src/features/llm/base/BaseLLMProvider.ts` - Abstract provider base class
 
 **Provider Implementations:**
+
 - `src/features/llm/providers/OpenAIProvider.ts` - OpenAI API integration
 - `src/features/llm/providers/GeminiProvider.ts` - Google Gemini API integration
 - `src/features/llm/providers/ClaudeProvider.ts` - Anthropic Claude API integration
@@ -64,6 +72,7 @@ The extension now supports multiple LLM providers with flexible configuration op
 ### 📖 Enhanced Documentation
 
 **New Documentation:**
+
 - `docs/LLM_CONFIGURATION_DESIGN.md` - Comprehensive design document for LLM configuration system
 - Updated `docs/ARCHITECTURE.md` - Architecture documentation with new LLM system
 - Updated `CLAUDE.md` - Development notes with new configuration details
@@ -71,6 +80,7 @@ The extension now supports multiple LLM providers with flexible configuration op
 ### ⚙️ VS Code Settings Integration
 
 **New Settings Categories:**
+
 - `codeToClipboard.llm.provider` - Primary provider selection
 - `codeToClipboard.llm.providers.*` - Provider-specific configurations
 - `codeToClipboard.llm.fallbackProviders` - Fallback provider order
@@ -80,11 +90,13 @@ The extension now supports multiple LLM providers with flexible configuration op
 ## Migration from v0.5.1
 
 ### Backward Compatibility
+
 - ✅ Existing `OPENAI_API_KEY` environment variable continues to work
 - ✅ No breaking changes to existing functionality
 - ✅ Automatic migration to new configuration system
 
 ### Recommended Migration Steps
+
 1. **Continue using current setup** - No immediate action required
 2. **Explore new providers** - Configure additional LLM providers as needed
 3. **Set workspace-specific configs** - Use different providers for different projects
@@ -93,12 +105,14 @@ The extension now supports multiple LLM providers with flexible configuration op
 ## API Changes
 
 ### Internal API Improvements
+
 - **Provider Abstraction**: Standardized interface for all LLM providers
 - **Error Handling**: Improved error reporting with provider-specific context
 - **Retry Logic**: Configurable retry mechanisms with exponential backoff
 - **Timeout Management**: Per-provider timeout configuration
 
 ### Configuration Schema
+
 - New comprehensive VS Code settings schema in `package.json`
 - Support for nested configuration objects
 - Enum-based provider selection with descriptions
@@ -106,12 +120,14 @@ The extension now supports multiple LLM providers with flexible configuration op
 ## Benefits
 
 ### For Users
+
 - 🎯 **Choice**: Select from multiple high-quality LLM providers
 - 💰 **Cost Control**: Use different providers based on cost preferences
 - 🏠 **Privacy**: Option to use local LLMs for sensitive projects
 - 🚀 **Reliability**: Automatic fallback ensures feature always works
 
 ### For Developers
+
 - 🔧 **Extensible**: Easy to add new LLM providers
 - 🧪 **Testable**: Provider abstraction enables better testing
 - 📊 **Maintainable**: Clear separation of concerns
@@ -120,6 +136,7 @@ The extension now supports multiple LLM providers with flexible configuration op
 ## Future Roadmap
 
 The new architecture enables several future enhancements:
+
 - **Provider Marketplace**: Third-party provider plugins
 - **Custom Prompts**: Provider-specific prompt optimization
 - **Usage Analytics**: Token usage tracking and cost estimation

@@ -74,6 +74,7 @@ if __name__ == "__main__":
 gbk, euc-kr, shift_jis, utf-8など4種類の異なる文字コードのファイルをUTF-8に統一した上でクリップボードにコピーできている。以下のデバッグログは確認用としてコンソールに出力したもの。
 
 debug log
+
 ```log
 CodeToClipboard extension activated
 [OK]  c:\Drive\TS\code-to-clipboard\temp\china.md  ->  gbk (CJK hit)
