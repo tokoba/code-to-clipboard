@@ -12,7 +12,7 @@
 
 ```bash
 git clone <repository-url>
-cd code-to-clipboard
+cd clipwrap
 npm install
 ```
 
@@ -104,7 +104,7 @@ Add to `src/extension.ts`:
 
 ```typescript
 const disposable = vscode.commands.registerCommand(
-  'code-to-clipboard.newCommand',
+  'clipwrap.newCommand',
   newFeatureFunction
 );
 context.subscriptions.push(disposable);
@@ -255,7 +255,7 @@ Add debug logging:
 ```typescript
 import * as vscode from 'vscode';
 
-const outputChannel = vscode.window.createOutputChannel('Code to Clipboard');
+const outputChannel = vscode.window.createOutputChannel('ClipWrap');
 
 function log(message: string) {
   outputChannel.appendLine(`[${new Date().toISOString()}] ${message}`);

@@ -1,301 +1,142 @@
 {
-    "name": "code-to-clipboard",
-    "displayName": "code-to-clipboard",
-    "description": "Copy code to clipboard for sharing with Large Language Model",
-    "icon": "images/icon.webp",
-    "version": "0.5.2",
-    "publisher": "YuichiNakamura",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/nakamurau1/code-to-clipboard.git"
-    },
-    "engines": {
-        "vscode": "^1.101.0"
-    },
-    "categories": [
-        "Other"
-    ],
-    "activationEvents": [],
-    "main": "./dist/extension.js",
-    "contributes": {
-        "configuration": {
-            "title": "Code to Clipboard",
-            "properties": {
-                "codeToClipboard.excludePatterns": {
-                    "type": "array",
-                    "default": [
-                        "*.lock",
-                        "yarn.lock",
-                        "package-lock.json",
-                        "pnpm-lock.yaml",
-                        "composer.lock"
-                    ],
-                    "description": "Glob patterns for files to exclude when copying directory code."
-                },
-                "codeToClipboard.llm.provider": {
-                    "type": "string",
-                    "default": "openai",
-                    "enum": [
-                        "openai",
-                        "gemini",
-                        "claude",
-                        "local"
-                    ],
-                    "enumDescriptions": [
-                        "OpenAI GPT models",
-                        "Google Gemini models",
-                        "Anthropic Claude models",
-                        "Local LLM endpoint"
-                    ],
-                    "description": "Primary LLM provider to use for related file discovery"
-                },
-                "codeToClipboard.llm.providers.openai.endpoint": {
-                    "type": "string",
-                    "default": "https://api.openai.com/v1/chat/completions",
-                    "description": "OpenAI API endpoint URL"
-                },
-                "codeToClipboard.llm.providers.openai.model": {
-                    "type": "string",
-                    "default": "gpt-4o",
-                    "description": "OpenAI model to use"
-                },
-                "codeToClipboard.llm.providers.openai.apiKeySource": {
-                    "type": "string",
-                    "default": "environment",
-                    "enum": [
-                        "environment",
-                        "vscode-secrets"
-                    ],
-                    "description": "Where to get the OpenAI API key from"
-                },
-                "codeToClipboard.llm.providers.openai.apiKeyEnvVar": {
-                    "type": "string",
-                    "default": "OPENAI_API_KEY",
-                    "description": "Environment variable name for OpenAI API key"
-                },
-                "codeToClipboard.llm.providers.gemini.endpoint": {
-                    "type": "string",
-                    "default": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent",
-                    "description": "Google Gemini API endpoint URL"
-                },
-                "codeToClipboard.llm.providers.gemini.model": {
-                    "type": "string",
-                    "default": "gemini-pro",
-                    "description": "Google Gemini model to use"
-                },
-                "codeToClipboard.llm.providers.gemini.apiKeySource": {
-                    "type": "string",
-                    "default": "environment",
-                    "enum": [
-                        "environment",
-                        "vscode-secrets"
-                    ],
-                    "description": "Where to get the Google API key from"
-                },
-                "codeToClipboard.llm.providers.gemini.apiKeyEnvVar": {
-                    "type": "string",
-                    "default": "GOOGLE_API_KEY",
-                    "description": "Environment variable name for Google API key"
-                },
-                "codeToClipboard.llm.providers.claude.endpoint": {
-                    "type": "string",
-                    "default": "https://api.anthropic.com/v1/messages",
-                    "description": "Anthropic Claude API endpoint URL"
-                },
-                "codeToClipboard.llm.providers.claude.model": {
-                    "type": "string",
-                    "default": "claude-3-sonnet-20240229",
-                    "description": "Anthropic Claude model to use"
-                },
-                "codeToClipboard.llm.providers.claude.apiKeySource": {
-                    "type": "string",
-                    "default": "environment",
-                    "enum": [
-                        "environment",
-                        "vscode-secrets"
-                    ],
-                    "description": "Where to get the Anthropic API key from"
-                },
-                "codeToClipboard.llm.providers.claude.apiKeyEnvVar": {
-                    "type": "string",
-                    "default": "ANTHROPIC_API_KEY",
-                    "description": "Environment variable name for Anthropic API key"
-                },
-                "codeToClipboard.llm.providers.local.endpoint": {
-                    "type": "string",
-                    "default": "http://localhost:5130/v1/chat/completions",
-                    "description": "Local LLM endpoint URL (OpenAI API compatible)"
-                },
-                "codeToClipboard.llm.providers.local.model": {
-                    "type": "string",
-                    "default": "codellama:latest",
-                    "description": "Local LLM model to use"
-                },
-                "codeToClipboard.llm.providers.local.apiKeySource": {
-                    "type": "string",
-                    "default": "none",
-                    "enum": [
-                        "none",
-                        "environment",
-                        "vscode-secrets"
-                    ],
-                    "description": "Where to get the Local LLM API key from (if required)"
-                },
-                "codeToClipboard.llm.providers.local.apiKeyEnvVar": {
-                    "type": "string",
-                    "default": "LOCAL_LLM_API_KEY",
-                    "description": "Environment variable name for Local LLM API key"
-                },
-                "codeToClipboard.llm.fallbackProviders": {
-                    "type": "array",
-                    "items": {
-                        "type": "string",
-                        "enum": [
-                            "openai",
-                            "gemini",
-                            "claude",
-                            "local"
-                        ]
-                    },
-                    "default": [
-                        "openai",
-                        "local"
-                    ],
-                    "description": "Fallback providers in order of preference"
-                },
-                "codeToClipboard.llm.timeout": {
-                    "type": "number",
-                    "default": 30000,
-                    "minimum": 5000,
-                    "maximum": 120000,
-                    "description": "Request timeout in milliseconds"
-                },
-                "codeToClipboard.llm.retryAttempts": {
-                    "type": "number",
-                    "default": 2,
-                    "minimum": 0,
-                    "maximum": 5,
-                    "description": "Number of retry attempts for failed requests"
-                }
-            }
-        },
-        "commands": [
-            {
-                "command": "code-to-clipboard.copyCode",
-                "title": "Copy Code from All Open Tabs to Clipboard"
-            },
-            {
-                "command": "code-to-clipboard.copyCurrentTabCode",
-                "title": "Copy Code from Current Tab to Clipboard"
-            },
-            {
-                "command": "code-to-clipboard.copyDirectoryCode",
-                "title": "Copy Directory Tree&Code to Clipboard"
-            },
-            {
-                "command": "code-to-clipboard.copyDirectoryTree",
-                "title": "Copy Directory Tree to Clipboard"
-            },
-            {
-                "command": "code-to-clipboard.openRelatedFilesDepth1",
-                "title": "Open Related Files"
-            },
-            {
-                "command": "code-to-clipboard.copyOpenTabFileNames",
-                "title": "Copy All The open tab file names"
-            }
-        ],
-        "menus": {
-            "explorer/context": [
-                {
-                    "when": "explorerResourceIsFolder",
-                    "command": "code-to-clipboard.copyDirectoryCode",
-                    "group": "9_cutcopypaste"
-                },
-                {
-                    "when": "explorerResourceIsFolder",
-                    "command": "code-to-clipboard.copyDirectoryTree",
-                    "group": "9_cutcopypaste"
-                }
-            ],
-            "editor/title/context": [
-                {
-                    "when": "resourceScheme == file",
-                    "command": "code-to-clipboard.copyCode",
-                    "group": "9_cutcopypaste"
-                },
-                {
-                    "when": "resourceScheme == file",
-                    "command": "code-to-clipboard.copyCurrentTabCode",
-                    "group": "9_cutcopypaste"
-                },
-                {
-                    "when": "resourceScheme == file",
-                    "command": "code-to-clipboard.copyOpenTabFileNames",
-                    "group": "9_cutcopypaste"
-                },
-                {
-                    "when": "resourceScheme == file",
-                    "command": "code-to-clipboard.openRelatedFilesDepth1",
-                    "group": "9_cutcopypaste"
-                }
-            ],
-            "editor/context": [
-                {
-                    "when": "resourceScheme == file",
-                    "command": "code-to-clipboard.copyCode",
-                    "group": "9_cutcopypaste"
-                },
-                {
-                    "when": "resourceScheme == file",
-                    "command": "code-to-clipboard.copyCurrentTabCode",
-                    "group": "9_cutcopypaste"
-                },
-                {
-                    "when": "resourceScheme == file",
-                    "command": "code-to-clipboard.copyOpenTabFileNames",
-                    "group": "9_cutcopypaste"
-                },
-                {
-                    "when": "resourceScheme == file",
-                    "command": "code-to-clipboard.openRelatedFilesDepth1",
-                    "group": "9_cutcopypaste"
-                }
-            ]
+  "name": "clipwrap",
+  "displayName": "clipwrap",
+  "description": "Copy ClipWrap for sharing with Large Language Model",
+  "icon": "images/icon.png",
+  "version": "0.5.2",
+  "publisher": "YuichiNakamura",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nakamurau1/clipwrap.git"
+  },
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "ClipWrap",
+      "properties": {
+        "clipWrap.excludePatterns": {
+          "type": "array",
+          "default": [
+            "*.lock",
+            "yarn.lock",
+            "package-lock.json",
+            "pnpm-lock.yaml",
+            "composer.lock"
+          ],
+          "description": "Glob patterns for files to exclude when copying directory code."
         }
+      }
     },
-    "scripts": {
-        "vscode:prepublish": "npm run package",
-        "compile": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --platform=node --external:vscode --format=cjs",
-        "watch": "npm run compile -- --watch",
-        "package": "npm run compile -- --minify",
-        "vsce:package": "vsce package",
-        "compile-tests": "tsc -p . --outDir out",
-        "watch-tests": "tsc -p . -w --outDir out",
-        "pretest": "npm run compile-tests && npm run compile && npm run lint",
-        "lint": "biome lint .",
-        "fmt": "biome format --write .",
-        "test": "npm run pretest && node ./out/test/runTest.js",
-        "prerelease": "npm run test",
-        "release": "vsce package && vsce publish --yarn --pat EXTENSION_TOKEN"
-    },
-    "devDependencies": {
-        "@biomejs/biome": "2.1.0",
-        "@types/mocha": "10.0.10",
-        "@types/node": "24.0.10",
-        "@types/vscode": "1.101.0",
-        "@vscode/test-cli": "0.0.11",
-        "@vscode/test-electron": "2.5.2",
-        "@vscode/vsce": "^3.6.0",
-        "esbuild": "0.25.6",
-        "mocha": "11.7.1",
-        "typescript": "5.8.3"
-    },
-    "dependencies": {
-        "fast-glob": "3.3.3",
-        "iconv-lite": "0.6.3",
-        "ignore": "5.3.0",
-        "jschardet": "3.1.4",
-        "minimatch": "10.0.3"
+    "commands": [
+      {
+        "command": "clipwrap.copyCode",
+        "title": "Copy Code from All Open Tabs to Clipboard"
+      },
+      {
+        "command": "clipwrap.copyCurrentTabCode",
+        "title": "Copy Code from Current Tab to Clipboard"
+      },
+      {
+        "command": "clipwrap.copyDirectoryCode",
+        "title": "Copy Directory Tree&ClipWrap"
+      },
+      {
+        "command": "clipwrap.copyDirectoryTree",
+        "title": "Copy Directory Tree to Clipboard"
+      },
+      {
+        "command": "clipwrap.copyOpenTabFileNames",
+        "title": "Copy All The open tab file names"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "explorerResourceIsFolder",
+          "command": "clipwrap.copyDirectoryCode",
+          "group": "9_cutcopypaste"
+        },
+        {
+          "when": "explorerResourceIsFolder",
+          "command": "clipwrap.copyDirectoryTree",
+          "group": "9_cutcopypaste"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "when": "resourceScheme == file",
+          "command": "clipwrap.copyCode",
+          "group": "9_cutcopypaste"
+        },
+        {
+          "when": "resourceScheme == file",
+          "command": "clipwrap.copyCurrentTabCode",
+          "group": "9_cutcopypaste"
+        },
+        {
+          "when": "resourceScheme == file",
+          "command": "clipwrap.copyOpenTabFileNames",
+          "group": "9_cutcopypaste"
+        }
+      ],
+      "editor/context": [
+        {
+          "when": "resourceScheme == file",
+          "command": "clipwrap.copyCode",
+          "group": "9_cutcopypaste"
+        },
+        {
+          "when": "resourceScheme == file",
+          "command": "clipwrap.copyCurrentTabCode",
+          "group": "9_cutcopypaste"
+        },
+        {
+          "when": "resourceScheme == file",
+          "command": "clipwrap.copyOpenTabFileNames",
+          "group": "9_cutcopypaste"
+        }
+      ]
     }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --platform=node --external:vscode --format=cjs",
+    "watch": "npm run compile -- --watch",
+    "package": "npm run compile -- --minify",
+    "vsce:package": "vsce package",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "biome lint .",
+    "fmt": "biome format --write .",
+    "test": "npm run pretest && node ./out/test/runTest.js",
+    "prerelease": "npm run test",
+    "release": "vsce package && vsce publish --yarn --pat EXTENSION_TOKEN"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.1.0",
+    "@types/mocha": "10.0.10",
+    "@types/node": "24.0.10",
+    "@types/vscode": "1.101.0",
+    "@vscode/test-cli": "0.0.11",
+    "@vscode/test-electron": "2.5.2",
+    "@vscode/vsce": "^3.6.0",
+    "esbuild": "0.25.6",
+    "mocha": "11.7.1",
+    "typescript": "5.8.3"
+  },
+  "dependencies": {
+    "fast-glob": "3.3.3",
+    "iconv-lite": "0.6.3",
+    "ignore": "5.3.0",
+    "jschardet": "3.1.4",
+    "minimatch": "10.0.3"
+  }
 }

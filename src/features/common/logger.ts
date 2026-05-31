@@ -1,4 +1,3 @@
-import * as vscode from "vscode";
+import * as vscode from "vscode"
 
-export const outputChannel =
-	vscode.window.createOutputChannel("CodeToClipboard");
+export const outputChannel = vscode.window.createOutputChannel("ClipWrap")

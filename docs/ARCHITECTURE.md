@@ -1,8 +1,8 @@
-# Code to Clipboard - Architecture Documentation
+# ClipWrap - Architecture Documentation
 
 ## Overview
 
-Code to Clipboard is a VS Code extension that provides intelligent code copying and AI-powered file discovery capabilities. The extension is built with TypeScript and follows a feature-based architecture pattern.
+ClipWrap is a VS Code extension that provides intelligent code copying and AI-powered file discovery capabilities. The extension is built with TypeScript and follows a feature-based architecture pattern.
 
 ## Project Structure
 
@@ -91,12 +91,12 @@ All clipboard operations use the encoding detection system to ensure UTF-8 outpu
 
 The extension registers the following commands:
 
-- `code-to-clipboard.copyCode` → Copy all tabs
-- `code-to-clipboard.copyCurrentTabCode` → Copy current tab
-- `code-to-clipboard.copyDirectoryCode` → Copy directory with contents
-- `code-to-clipboard.copyDirectoryTree` → Copy directory structure
-- `code-to-clipboard.openRelatedFilesDepth1` → AI-powered related file discovery
-- `code-to-clipboard.copyOpenTabFileNames` → Copy tab filenames
+- `clipwrap.copyCode` → Copy all tabs
+- `clipwrap.copyCurrentTabCode` → Copy current tab
+- `clipwrap.copyDirectoryCode` → Copy directory with contents
+- `clipwrap.copyDirectoryTree` → Copy directory structure
+- `clipwrap.openRelatedFilesDepth1` → AI-powered related file discovery
+- `clipwrap.copyOpenTabFileNames` → Copy tab filenames
 
 ### Context Menus
 
@@ -125,7 +125,7 @@ Commands are available in:
 
 ### VS Code Settings
 
-- `codeToClipboard.excludePatterns`: Glob patterns for files to exclude when copying directory code
+- `clipWrap.excludePatterns`: Glob patterns for files to exclude when copying directory code
 
 ### Environment Variables
 
@@ -183,9 +183,9 @@ The extension now supports multiple LLM providers through a flexible configurati
 
 ```json
 {
-  "codeToClipboard.llm.provider": "claude",
-  "codeToClipboard.llm.providers.claude.model": "claude-3-sonnet-20240229",
-  "codeToClipboard.llm.fallbackProviders": ["openai", "local"]
+  "clipWrap.llm.provider": "claude",
+  "clipWrap.llm.providers.claude.model": "claude-3-sonnet-20240229",
+  "clipWrap.llm.fallbackProviders": ["openai", "local"]
 }
 ```
 

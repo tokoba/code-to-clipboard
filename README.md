@@ -1,25 +1,24 @@
-# Code to Clipboard
+# ClipWrap
 
-<img src="https://raw.githubusercontent.com/nakamurau1/code-to-clipboard/main/images/icon.webp" alt="icon" width=200>
+<img src="./images/icon.png" alt="icon" width=200>
 
 ## important notes
 
-This repository is a fork of [code-to-clipboard](https://github.com/nakamurau1/code-to-clipboard).
+This repository is a fork of [clipwrap](https://github.com/nakamurau1/clipwrap).
 We want to make it compatible with multi-byte character sets used by CJK languages. (China, Japan, Korea, etc)
 Gradually we redefined the clipboard functionality based on users' feedbacks.
 We appreciate the effort of the original authors([nakamurau1](https://github.com/nakamurau1)) and contributers.
 
 We are still under development of some functionalities.
-If you have any issues or suggestions, please feel to reach out via [Pull Requests](https://github.com/tokoba/code-to-clipboard/pulls).
+If you have any issues or suggestions, please feel to reach out via [Pull Requests](https://github.com/tokoba/clipwrap/pulls).
 
 ## overview
 
-Code to Clipboard is a Visual Studio Code extension designed to make it easy to share code with AI systems like ChatGPT and Claude3. It allows you to quickly copy code from your workspace to the clipboard in a format that provides context and clarity to the AI models.
+ClipWrap is a Visual Studio Code extension designed to make it easy to share code with AI systems like ChatGPT and Claude3. It allows you to quickly copy code from your workspace to the clipboard in a format that provides context and clarity to the AI models.
 
 **Key Features:**
 
 - **Intelligent Encoding Detection**: Automatically detects and converts various text encodings (Shift_JIS, EUC-JP, GB18030, Big5, etc.) to UTF-8 for consistent clipboard output
-- **AI-Powered Related File Discovery**: Uses LLM to intelligently identify and open related files based on code analysis
 - **Multi-language Support**: Handles international character sets and CJK languages seamlessly
 
 ## Features
@@ -31,11 +30,6 @@ Code to Clipboard is a Visual Studio Code extension designed to make it easy to 
 - **Copy only the directory structure** of a selected directory without file contents
 - **Respects `.gitignore` files** and excludes ignored files from the copied code
 - **Outputs the copied code in a well-structured format** with headers for easy readability
-- **AI-Powered Related File Discovery**: Automatically open files that are directly related to the current file using LLM analysis
-  - Analyzes the first 200 lines of the current file for efficient processing
-  - Uses OpenAI API to intelligently determine related files based on code dependencies and references
-  - Supports both local LLM endpoints and OpenAI API
-  - Respects workspace structure and `.gitignore` patterns
 
 ## Usage
 
@@ -55,7 +49,7 @@ Code to Clipboard is a Visual Studio Code extension designed to make it easy to 
 ### Copy Code from a Directory
 
 1. Right-click on a directory in the explorer.
-2. Select "Copy Directory Code to Clipboard" from the context menu.
+2. Select "Copy Directory ClipWrap" from the context menu.
 3. The code from all text files in the selected directory and its subdirectories will be copied to the clipboard, along with the directory structure.
 4. Files specified in `.gitignore` files will be excluded from the copied code.
 5. Files matching the user-specified exclude patterns will be excluded from the copied code.
@@ -65,18 +59,6 @@ Code to Clipboard is a Visual Studio Code extension designed to make it easy to 
 1. Right-click on a directory in the explorer.
 2. Select "Copy Directory Tree to Clipboard" from the context menu.
 3. The directory structure of the selected directory will be copied to the clipboard without file contents.
-
-### Open Related Files (AI-Powered)
-
-1. Right-click on a file in the explorer or have the file open in the editor.
-2. Select "Open Related Files" from the context menu.
-3. The extension will:
-   - Read the first 200 lines of the current file for efficient LLM processing
-   - Analyze the code structure and dependencies using AI
-   - Query the OpenAI API (or local LLM endpoint) to identify related files
-   - Automatically open all related files that exist in your project
-4. **Configuration**: Set the `OPENAI_API_KEY` environment variable to use OpenAI API, or configure a local LLM endpoint
-5. **Supported Encodings**: Works with files in various encodings (Shift_JIS, EUC-JP, GB18030, Big5, etc.) - all converted to UTF-8 for analysis
 
 ## Clipboard Format
 
@@ -144,22 +126,19 @@ This format provides a clear and readable structure for the copied code, with th
 
 This extension contributes the following settings:
 
-- `codeToClipboard.excludePatterns`: Glob patterns for files to exclude when copying directory code. Default is `["*.lock", "yarn.lock", "package-lock.json", "pnpm-lock.yaml", "composer.lock"]`.
+- `clipWrap.excludePatterns`: Glob patterns for files to exclude when copying directory code. Default is `["*.lock", "yarn.lock", "package-lock.json", "pnpm-lock.yaml", "composer.lock"]`.
 
 To specify exclude patterns, add them to your VS Code settings:
 
 ```json
 {
-    "codeToClipboard.excludePatterns": ["*.lock", "*.log", "node_modules/"]
+    "clipWrap.excludePatterns": ["*.lock", "*.log", "node_modules/"]
 }
 ```
 
 ## Requirements
 
-- Visual Studio Code 1.60.0 or higher
-- **For AI-Powered Related File Discovery**:
-  - OpenAI API key (set as `OPENAI_API_KEY` environment variable) OR
-  - Local LLM endpoint compatible with OpenAI API format (default: `http://localhost:5130/v1/chat/completions`)
+- Visual Studio Code 1.101.0 or higher
 
 ## Technical Features
 
@@ -178,15 +157,6 @@ The extension automatically handles various text encodings commonly used in inte
 
 All copied content is normalized to UTF-8 for consistent clipboard output, ensuring compatibility with AI systems and international character sets.
 
-### AI-Powered File Discovery
-
-The related file discovery feature uses advanced LLM analysis:
-
-- **Efficient Processing**: Analyzes only the first 200 lines of files for optimal performance
-- **Context-Aware**: Understands code structure, imports, and dependencies
-- **Workspace Integration**: Respects `.gitignore` patterns and excludes build directories
-- **Flexible Configuration**: Supports both cloud and local LLM endpoints
-
 ## Known Issues
 
 None
@@ -195,7 +165,7 @@ None
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a pull request or open an issue on the [GitHub repository](https://github.com/tokoba/code-to-clipboard).
+Contributions are welcome! Please feel free to submit a pull request or open an issue on the [GitHub repository](https://github.com/tokoba/clipwrap).
 
 ## License
 

@@ -26,7 +26,7 @@ This document describes the design for a flexible LLM provider configuration sys
 
 ```json
 {
-  "codeToClipboard.llm": {
+  "clipWrap.llm": {
     "provider": "openai",
     "providers": {
       "openai": {
@@ -189,8 +189,8 @@ class LLMConfigurationManager {
   
   private loadConfiguration(): void {
     // Load from VS Code settings with workspace override support
-    const globalConfig = vscode.workspace.getConfiguration('codeToClipboard.llm');
-    const workspaceConfig = vscode.workspace.getConfiguration('codeToClipboard.llm', 
+    const globalConfig = vscode.workspace.getConfiguration('clipWrap.llm');
+    const workspaceConfig = vscode.workspace.getConfiguration('clipWrap.llm', 
       vscode.workspace.workspaceFolders?.[0]);
     
     // Merge configurations with workspace taking precedence
@@ -291,30 +291,30 @@ class SecureCredentialManager {
 {
   "contributes": {
     "configuration": {
-      "title": "Code to Clipboard LLM Settings",
+      "title": "ClipWrap LLM Settings",
       "properties": {
-        "codeToClipboard.llm.provider": {
+        "clipWrap.llm.provider": {
           "type": "string",
           "default": "openai",
           "enum": ["openai", "gemini", "claude", "local"],
           "description": "Primary LLM provider to use"
         },
-        "codeToClipboard.llm.providers.openai.endpoint": {
+        "clipWrap.llm.providers.openai.endpoint": {
           "type": "string",
           "default": "https://api.openai.com/v1/chat/completions",
           "description": "OpenAI API endpoint"
         },
-        "codeToClipboard.llm.providers.openai.model": {
+        "clipWrap.llm.providers.openai.model": {
           "type": "string",
           "default": "gpt-4o",
           "description": "OpenAI model to use"
         },
-        "codeToClipboard.llm.providers.gemini.endpoint": {
+        "clipWrap.llm.providers.gemini.endpoint": {
           "type": "string",
           "default": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent",
           "description": "Google Gemini API endpoint"
         },
-        "codeToClipboard.llm.fallbackProviders": {
+        "clipWrap.llm.fallbackProviders": {
           "type": "array",
           "items": {
             "type": "string",
@@ -335,8 +335,8 @@ class SecureCredentialManager {
 
 ```json
 {
-  "codeToClipboard.llm.provider": "openai",
-  "codeToClipboard.llm.providers.openai.model": "gpt-4o"
+  "clipWrap.llm.provider": "openai",
+  "clipWrap.llm.providers.openai.model": "gpt-4o"
 }
 ```
 
@@ -344,9 +344,9 @@ class SecureCredentialManager {
 
 ```json
 {
-  "codeToClipboard.llm.provider": "local",
-  "codeToClipboard.llm.providers.local.endpoint": "http://localhost:11434/v1/chat/completions",
-  "codeToClipboard.llm.providers.local.model": "codellama:13b"
+  "clipWrap.llm.provider": "local",
+  "clipWrap.llm.providers.local.endpoint": "http://localhost:11434/v1/chat/completions",
+  "clipWrap.llm.providers.local.model": "codellama:13b"
 }
 ```
 
@@ -373,7 +373,7 @@ async function validateConfiguration(): Promise<void> {
     const message = `LLM Configuration Issues:\n${errors.map(e => e.errors.join(', ')).join('\n')}`;
     vscode.window.showWarningMessage(message, 'Open Settings').then(selection => {
       if (selection === 'Open Settings') {
-        vscode.commands.executeCommand('workbench.action.openSettings', 'codeToClipboard.llm');
+        vscode.commands.executeCommand('workbench.action.openSettings', 'clipWrap.llm');
       }
     });
   }
