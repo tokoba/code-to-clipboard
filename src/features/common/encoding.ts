@@ -1,6 +1,6 @@
 import * as fs from "node:fs";
-import * as jschardet from "jschardet";
 import iconv from "iconv-lite";
+import * as jschardet from "jschardet";
 import { outputChannel } from "./logger";
 
 // 汎用候補エンコーディング（優先度を中国語系→日本語系の順に調整）
@@ -63,15 +63,21 @@ function tryDecode(buffer: Buffer, enc: string, fatal = false): string | null {
 }
 
 function normalizeEncoding(enc: string | undefined): string {
-	if (!enc) return "utf-8";
+	if (!enc) {
+		return "utf-8";
+	}
 
 	// 前後空白除去＋小文字化
 	let e = enc.trim().toLowerCase();
 
 	// 共通的な揺らぎを統一
 	e = e.replace(/[ _\s]+/g, "-"); // "_" や空白 → "-"
-	if (e === "utf8") e = "utf-8";
-	if (e === "utf16" || e === "utf-16") e = "utf-16le";
+	if (e === "utf8") {
+		e = "utf-8";
+	}
+	if (e === "utf16" || e === "utf-16") {
+		e = "utf-16le";
+	}
 
 	// 代表的エイリアスマップ（JIS/簡体/ハングル以外も網羅）
 	const map: Record<string, string> = {
@@ -203,12 +209,7 @@ export function detectAndDecodeFile(filePath: string): string | null {
 		const buffer = fs.readFileSync(filePath);
 
 		// 1. Check for UTF-8 BOM
-		if (
-			buffer.length >= 3 &&
-			buffer[0] === 0xef &&
-			buffer[1] === 0xbb &&
-			buffer[2] === 0xbf
-		) {
+		if (buffer.length >= 3 && buffer[0] === 0xef && buffer[1] === 0xbb && buffer[2] === 0xbf) {
 			const decoded = tryDecode(buffer, "utf-8");
 			if (decoded !== null) {
 				outputChannel.appendLine(`[OK]  ${filePath}  ->  utf-8 (BOM)`);
@@ -234,10 +235,14 @@ export function detectAndDecodeFile(filePath: string): string | null {
 		];
 
 		for (const enc of tryList) {
-			if (!enc) continue;
+			if (!enc) {
+				continue;
+			}
 			tried.push(enc);
 			const decoded = tryDecode(buffer, enc);
-			if (!decoded) continue;
+			if (!decoded) {
+				continue;
+			}
 
 			if (hasReplacementChar(decoded) || hasC1Controls(decoded)) {
 				continue;
@@ -255,9 +260,7 @@ export function detectAndDecodeFile(filePath: string): string | null {
 		// 4. As a last resort, try a lenient ISO-8859-1 decode
 		const lastResort = tryDecode(buffer, "iso-8859-1");
 		if (lastResort) {
-			outputChannel.appendLine(
-				`[OK]  ${filePath}  ->  iso-8859-1 (Last resort)`,
-			);
+			outputChannel.appendLine(`[OK]  ${filePath}  ->  iso-8859-1 (Last resort)`);
 			return lastResort;
 		}
 

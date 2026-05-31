@@ -17,12 +17,7 @@ export function isTextFile(filePath: string): boolean {
 		const chunk = buffer.subarray(0, size);
 
 		// Check for BOM
-		if (
-			size >= 3 &&
-			chunk[0] === 0xef &&
-			chunk[1] === 0xbb &&
-			chunk[2] === 0xbf
-		) {
+		if (size >= 3 && chunk[0] === 0xef && chunk[1] === 0xbb && chunk[2] === 0xbf) {
 			return true;
 		}
 
@@ -32,10 +27,7 @@ export function isTextFile(filePath: string): boolean {
 			if (charCode === 0) {
 				return false;
 			}
-			if (
-				charCode < 7 ||
-				(charCode >= 14 && charCode < 32 && charCode !== 27)
-			) {
+			if (charCode < 7 || (charCode >= 14 && charCode < 32 && charCode !== 27)) {
 				return false;
 			}
 		}

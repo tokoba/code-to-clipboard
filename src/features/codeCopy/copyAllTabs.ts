@@ -1,7 +1,7 @@
-import * as vscode from "vscode";
 import * as path from "node:path";
-import { isTextFile } from "../common/fileUtils";
+import * as vscode from "vscode";
 import { detectAndDecodeFile } from "../common/encoding";
+import { isTextFile } from "../common/fileUtils";
 import { outputChannel } from "../common/logger";
 
 const CODE_BLOCK = "```";
@@ -22,9 +22,7 @@ export async function copyCode() {
 					}
 					const relativeFilePath = vscode.workspace.asRelativePath(filePath);
 					const extension = path.extname(filePath).slice(1);
-					outputChannel.appendLine(
-						`[DEBUG] File: ${filePath}, Extension: ${extension}`,
-					);
+					outputChannel.appendLine(`[DEBUG] File: ${filePath}, Extension: ${extension}`);
 					content += `### ${relativeFilePath}\n\n${CODE_BLOCK}${extension}\n${fileContent}\n${CODE_BLOCK}\n\n`;
 					copiedFiles.push(relativeFilePath);
 				}

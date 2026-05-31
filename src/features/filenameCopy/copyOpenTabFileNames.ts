@@ -1,5 +1,5 @@
-import * as vscode from "vscode";
 import * as path from "node:path";
+import * as vscode from "vscode";
 
 export async function copyOpenTabFileNames() {
 	const names: string[] = [];
@@ -18,7 +18,5 @@ export async function copyOpenTabFileNames() {
 	}
 
 	await vscode.env.clipboard.writeText(names.join(" "));
-	vscode.window.showInformationMessage(
-		"Open tab file names copied to clipboard!",
-	);
+	vscode.window.showInformationMessage("Open tab file names copied to clipboard!");
 }

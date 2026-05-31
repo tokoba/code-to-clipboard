@@ -1,5 +1,5 @@
-import * as vscode from "vscode";
 import * as fs from "node:fs";
+import * as vscode from "vscode";
 import { generateDirectoryTree } from "./copyDirectoryCode";
 
 export async function copyDirectoryTree(resource: vscode.Uri) {
