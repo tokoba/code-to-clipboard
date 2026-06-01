@@ -1,7 +1,7 @@
 {
-	"recommendations": [
-		"dbaeumer.vscode-eslint",
-		"amodio.tsl-problem-matcher",
-		"ms-vscode.extension-test-runner"
-	]
+  "recommendations": [
+    "amodio.tsl-problem-matcher",
+    "ms-vscode.extension-test-runner",
+    "biomejs.biome"
+  ]
 }
