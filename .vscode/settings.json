@@ -62,5 +62,12 @@
   "javascript.validate.enable": false,
   "javascript.suggest.autoImports": true,
   "typescript.suggest.autoImports": true,
-  "npm.packageManager": "npm"
+  "npm.packageManager": "npm",
+  "clipWrap.excludePatterns": [
+    "*.lock",
+    "yarn.lock",
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "composer.lock"
+  ]
 }
