@@ -58,7 +58,7 @@ suite('Extension Test Suite', () => {
     const relativeFile2 = vscode.workspace.asRelativePath(textFile2Url)
 
     assert.ok(
-      clipboardContent.includes('# clipwrap'),
+      clipboardContent.includes('# vsc-clipwrap'),
       'The clipboard content does not contain the expected project name header.',
     )
     assert.ok(
@@ -241,7 +241,7 @@ suite('Extension Test Suite', () => {
     const relativeFile2 = vscode.workspace.asRelativePath(textFile2Url)
 
     assert.ok(
-      clipboardContent.includes('# clipwrap'),
+      clipboardContent.includes('# vsc-clipwrap'),
       'The clipboard content does not contain the expected project name header.',
     )
     assert.ok(

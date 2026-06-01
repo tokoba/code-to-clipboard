@@ -37,6 +37,6 @@ export async function copyCode() {
 
   const outputContent = `# ${projectName}\n\n## Copied Files\n\n${copiedFilesContent}\n\n## File Contents\n\n${content}`
 
-  vscode.env.clipboard.writeText(outputContent)
+  await vscode.env.clipboard.writeText(outputContent)
   vscode.window.showInformationMessage('Code copied to clipboard!')
 }

@@ -3,14 +3,14 @@
   "displayName": "clipwrap",
   "description": "Copy ClipWrap for sharing with Large Language Model",
   "icon": "images/icon.png",
-  "version": "0.5.2",
-  "publisher": "YuichiNakamura",
+  "version": "0.1.0",
+  "publisher": "tokoba",
   "repository": {
     "type": "git",
     "url": "https://github.com/tokoba/vsc-clipwrap.git"
   },
   "engines": {
-    "vscode": "^1.120.0"
+    "vscode": "^1.86.0"
   },
   "categories": [
     "Other"
@@ -139,7 +139,7 @@
     "@biomejs/biome": "2.4.16",
     "@types/mocha": "10.0.10",
     "@types/node": "25.9.1",
-    "@types/vscode": "1.120.0",
+    "@types/vscode": "1.86.0",
     "@vscode/test-cli": "0.0.12",
     "@vscode/test-electron": "2.5.2",
     "@vscode/vsce": "^3.9.1",
