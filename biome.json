@@ -1,21 +1,28 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.1.0/schema.json",
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
     "indentWidth": 2,
+    "lineEnding": "lf",
+    "bracketSpacing": true,
+    "bracketSameLine": true,
+    "attributePosition": "multiline",
+    "useEditorconfig": false,
     "lineWidth": 100
   },
   "javascript": {
     "formatter": {
       "semicolons": "asNeeded",
+      "trailingCommas": "all",
       "quoteStyle": "single"
     }
   },
   "assist": {
     "actions": {
       "source": {
-        "organizeImports": "on"
+        "organizeImports": "on",
+        "recommended": true
       }
     }
   },
