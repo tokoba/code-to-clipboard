@@ -13,7 +13,7 @@ export async function copyDirectoryCode(resource: vscode.Uri) {
   if (resource && fs.lstatSync(resource.fsPath).isDirectory()) {
     content = generateDirectoryTree(resource.fsPath, '', true)
   }
-  vscode.env.clipboard.writeText(content)
+  await vscode.env.clipboard.writeText(content)
   vscode.window.showInformationMessage('Directory code copied to clipboard!')
 }
 

@@ -169,51 +169,55 @@ suite('Extension Test Suite', () => {
 
   test('clipwrap.copyDirectoryCode should exclude files matching the specified exclude patterns', async () => {
     const fixturesFolderUrl = vscode.Uri.file(fixturesPath)
+    const config = vscode.workspace.getConfiguration('clipWrap')
+    const previous = config.get<string[]>('excludePatterns')
 
-    await vscode.workspace
-      .getConfiguration('clipWrap')
-      .update('excludePatterns', ['*.json', '*.txt'], vscode.ConfigurationTarget.Global)
+    try {
+      await config.update(
+        'excludePatterns',
+        ['*.json', '*.txt'],
+        vscode.ConfigurationTarget.Workspace,
+      )
 
-    await vscode.commands.executeCommand('clipwrap.copyDirectoryCode', fixturesFolderUrl)
+      await vscode.commands.executeCommand('clipwrap.copyDirectoryCode', fixturesFolderUrl)
 
-    const clipboardContent = await vscode.env.clipboard.readText()
+      const clipboardContent = await vscode.env.clipboard.readText()
 
-    assert.ok(
-      clipboardContent.includes('# fixtures'),
-      'The clipboard content does not contain the expected project name header.',
-    )
-    assert.ok(
-      clipboardContent.includes('## Directory Structure'),
-      'The clipboard content does not contain the expected directory structure header.',
-    )
-    assert.ok(
-      !clipboardContent.includes('  - sample.txt'),
-      'The clipboard content includes the excluded file sample.txt.',
-    )
-    assert.ok(
-      !clipboardContent.includes('  - sample.json'),
-      'The clipboard content includes the excluded file sample.json.',
-    )
-    assert.ok(
-      clipboardContent.includes('  - sample.rs'),
-      'The clipboard content does not include the expected file entry for sample.rs.',
-    )
-    assert.ok(
-      clipboardContent.includes('## File Contents'),
-      'The clipboard content does not contain the expected file contents header.',
-    )
-    assert.ok(
-      !clipboardContent.includes('こんにちは世界😇'),
-      'The clipboard content includes the content of the excluded file sample.txt.',
-    )
-    assert.ok(
-      clipboardContent.includes('struct User'),
-      'The clipboard content does not include the expected content for sample.rs.',
-    )
-
-    await vscode.workspace
-      .getConfiguration('clipWrap')
-      .update('excludePatterns', undefined, vscode.ConfigurationTarget.Global)
+      assert.ok(
+        clipboardContent.includes('# fixtures'),
+        'The clipboard content does not contain the expected project name header.',
+      )
+      assert.ok(
+        clipboardContent.includes('## Directory Structure'),
+        'The clipboard content does not contain the expected directory structure header.',
+      )
+      assert.ok(
+        !clipboardContent.includes('  - sample.txt'),
+        'The clipboard content includes the excluded file sample.txt.',
+      )
+      assert.ok(
+        !clipboardContent.includes('  - sample.json'),
+        'The clipboard content includes the excluded file sample.json.',
+      )
+      assert.ok(
+        clipboardContent.includes('  - sample.rs'),
+        'The clipboard content does not include the expected file entry for sample.rs.',
+      )
+      assert.ok(
+        clipboardContent.includes('## File Contents'),
+        'The clipboard content does not contain the expected file contents header.',
+      )
+      assert.ok(
+        !clipboardContent.includes('こんにちは世界😇'),
+        'The clipboard content includes the content of the excluded file sample.txt.',
+      )
+      assert.ok(
+        clipboardContent.includes('struct User'),
+        'The clipboard content does not include the expected content for sample.rs.',
+      )
+    } finally {
+      await config.update('excludePatterns', previous, vscode.ConfigurationTarget.Workspace)
+    }
   })
 
   test("clipwrap.copyCurrentTabCode should copy the current tab's file path and contents to clipboard", async () => {
@@ -424,38 +428,45 @@ suite('Extension Test Suite', () => {
   test('clipwrap.copySelectedFilesCode should apply excludePatterns to directory but not explicit files', async () => {
     const jsonFileUrl = vscode.Uri.file(jsonFile)
     const fixturesFolderUrl = vscode.Uri.file(fixturesPath)
+    const config = vscode.workspace.getConfiguration('clipWrap')
+    const previous = config.get<string[]>('excludePatterns')
 
-    await vscode.workspace
-      .getConfiguration('clipWrap')
-      .update('excludePatterns', ['*.json', '*.txt'], vscode.ConfigurationTarget.Global)
+    try {
+      await config.update(
+        'excludePatterns',
+        ['*.json', '*.txt'],
+        vscode.ConfigurationTarget.Workspace,
+      )
 
-    await vscode.commands.executeCommand('clipwrap.copySelectedFilesCode', [
-      jsonFileUrl,
-      fixturesFolderUrl,
-    ])
+      await vscode.commands.executeCommand('clipwrap.copySelectedFilesCode', [
+        jsonFileUrl,
+        fixturesFolderUrl,
+      ])
 
-    const clipboardContent = await vscode.env.clipboard.readText()
+      const clipboardContent = await vscode.env.clipboard.readText()
 
-    // 明示選択されたjsonファイルはexclude対象外
-    const relativeJson = vscode.workspace.asRelativePath(jsonFileUrl)
-    assert.ok(
-      clipboardContent.includes(`  - ${relativeJson}`),
-      'Explicitly selected json file should not be excluded.',
-    )
-    assert.ok(
-      clipboardContent.includes('## File Contents'),
-      'The clipboard content does not contain the expected file contents header.',
-    )
+      // 明示選択されたjsonファイルはexclude対象外
+      const relativeJson = vscode.workspace.asRelativePath(jsonFileUrl)
+      assert.ok(
+        clipboardContent.includes(`  - ${relativeJson}`),
+        'Explicitly selected json file should not be excluded.',
+      )
+      assert.ok(
+        clipboardContent.includes('## File Contents'),
+        'The clipboard content does not contain the expected file contents header.',
+      )
 
-    // ディレクトリから展開されたtxt/jsonは除外される
-    assert.ok(
-      !clipboardContent.includes('  - src/test/fixtures/sample.txt'),
-      'Directory-expanded sample.txt should be excluded by excludePatterns.',
-    )
-
-    await vscode.workspace
-      .getConfiguration('clipWrap')
-      .update('excludePatterns', undefined, vscode.ConfigurationTarget.Global)
+      // ディレクトリから展開されたtxt/jsonは除外される
+      const relativeTxt = vscode.workspace.asRelativePath(
+        vscode.Uri.file(path.join(fixturesPath, 'sample.txt')),
+      )
+      assert.ok(
+        !clipboardContent.includes(`  - ${relativeTxt}`),
+        'Directory-expanded sample.txt should be excluded by excludePatterns.',
+      )
+    } finally {
+      await config.update('excludePatterns', previous, vscode.ConfigurationTarget.Workspace)
+    }
   })
 })
 

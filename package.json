@@ -7,7 +7,7 @@
   "publisher": "YuichiNakamura",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nakamurau1/clipwrap.git"
+    "url": "https://github.com/tokoba/vsc-clipwrap.git"
   },
   "engines": {
     "vscode": "^1.120.0"
@@ -63,6 +63,7 @@
     "menus": {
       "explorer/context": [
         {
+          "when": "resourceScheme == file",
           "command": "clipwrap.copySelectedFilesCode",
           "group": "9_cutcopypaste"
         },

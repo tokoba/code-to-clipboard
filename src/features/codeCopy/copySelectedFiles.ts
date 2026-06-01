@@ -30,7 +30,6 @@ export async function copySelectedFilesCode(
   }
 
   // 選択されたリソースを絶対ファイルパスの配列に展開
-  const explicitFiles = new Set<string>()
   const expandedFiles: string[] = []
 
   for (const uri of targets) {
@@ -47,7 +46,6 @@ export async function copySelectedFilesCode(
     }
 
     if (stat.isFile()) {
-      explicitFiles.add(fileKey(uri.fsPath))
       expandedFiles.push(uri.fsPath)
     } else if (stat.isDirectory()) {
       const dirFiles = listDirectoryFiles(uri.fsPath)
@@ -73,24 +71,29 @@ export async function copySelectedFilesCode(
   let skippedCount = 0
 
   for (const filePath of uniqueFiles) {
-    if (!isTextFile(filePath)) {
+    try {
+      if (!isTextFile(filePath)) {
+        skippedCount++
+        outputChannel.appendLine(`[SKIP] Non-text: ${filePath}`)
+        continue
+      }
+
+      const content = detectAndDecodeFile(filePath)
+      if (content === null) {
+        skippedCount++
+        outputChannel.appendLine(`[SKIP] Decode failed: ${filePath}`)
+        continue
+      }
+
+      const relativePath = vscode.workspace.asRelativePath(filePath)
+      const extension = path.extname(filePath).slice(1)
+
+      outputChannel.appendLine(`[DEBUG] File: ${filePath}, Extension: ${extension}`)
+      copiedFiles.push({ relativePath, extension, content })
+    } catch (error) {
       skippedCount++
-      outputChannel.appendLine(`[SKIP] Non-text: ${filePath}`)
-      continue
+      outputChannel.appendLine(`[SKIP] Read failed: ${filePath}: ${String(error)}`)
     }
-
-    const content = detectAndDecodeFile(filePath)
-    if (content === null) {
-      skippedCount++
-      outputChannel.appendLine(`[SKIP] Decode failed: ${filePath}`)
-      continue
-    }
-
-    const relativePath = vscode.workspace.asRelativePath(filePath)
-    const extension = path.extname(filePath).slice(1)
-
-    outputChannel.appendLine(`[DEBUG] File: ${filePath}, Extension: ${extension}`)
-    copiedFiles.push({ relativePath, extension, content })
   }
 
   if (copiedFiles.length === 0) {
