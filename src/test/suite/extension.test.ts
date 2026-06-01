@@ -320,7 +320,7 @@ suite('Extension Test Suite', () => {
     const textFileUrl = vscode.Uri.file(textFile)
     const rsFileUrl = vscode.Uri.file(rsFile)
 
-    await vscode.commands.executeCommand('clipwrap.copySelectedFilesCode', textFileUrl, rsFileUrl)
+    await vscode.commands.executeCommand('clipwrap.copySelectedFilesCode', [textFileUrl, rsFileUrl])
 
     const clipboardContent = await vscode.env.clipboard.readText()
     const relativeFile1 = vscode.workspace.asRelativePath(textFileUrl)
@@ -389,11 +389,10 @@ suite('Extension Test Suite', () => {
     const textFileUrl = vscode.Uri.file(textFile)
     const fixturesFolderUrl = vscode.Uri.file(fixturesPath)
 
-    await vscode.commands.executeCommand(
-      'clipwrap.copySelectedFilesCode',
+    await vscode.commands.executeCommand('clipwrap.copySelectedFilesCode', [
       textFileUrl,
       fixturesFolderUrl,
-    )
+    ])
 
     const clipboardContent = await vscode.env.clipboard.readText()
 
@@ -430,11 +429,10 @@ suite('Extension Test Suite', () => {
       .getConfiguration('clipWrap')
       .update('excludePatterns', ['*.json', '*.txt'], vscode.ConfigurationTarget.Global)
 
-    await vscode.commands.executeCommand(
-      'clipwrap.copySelectedFilesCode',
+    await vscode.commands.executeCommand('clipwrap.copySelectedFilesCode', [
       jsonFileUrl,
       fixturesFolderUrl,
-    )
+    ])
 
     const clipboardContent = await vscode.env.clipboard.readText()
 
